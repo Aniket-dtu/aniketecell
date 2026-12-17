@@ -7,20 +7,20 @@ const GetStarted = () => {
   const router = useRouter();
 
   return (
-    <div className={`${styles.flexCenter} w-[140px] h-[140px] rounded-full border-2 border-blue-gradient p-[2px] cursor-pointer`}>
-      <div
-        className={`${styles.flexCenter} flex-col w-[100%] h-[100%] rounded-full`}
-        onClick={() => router.push('/ca/register')}
-      >
-        <div className={`${styles.flexStart} flex-row`}>
-          <p className="font-poppins font-medium text-[18px] leading-[23.4px]">
-            <span className="text-gradient"><a href='/ca/register'>Get</a></span>
+    <div
+      onClick={() => router.push('/ca/register')}
+      className={`${styles.flexCenter} w-[132px] h-[132px] rounded-full border-2 border-[#F4BD43] bg-[#0B1D35]/75 backdrop-blur-md p-[2px] cursor-pointer hover:scale-105 hover:shadow-[0_0_30px_rgba(244,189,67,0.35)] transition-all`}
+    >
+      <div className={`${styles.flexCenter} flex-col w-full h-full rounded-full`}>
+        <div className={`${styles.flexStart} flex-row items-center gap-1`}>
+          <p className="font-space font-semibold text-[18px] leading-[23.4px]">
+            <a href='/ca/register' className="text-gradient-gold">Get</a>
           </p>
-          <Image src={arrowUp} alt="arrow-up" className="w-[23px] h-[23px] object-contain" />
+          <Image src={arrowUp} alt="arrow-up" className="w-[20px] h-[20px] object-contain" />
         </div>
 
-        <p className="font-poppins font-medium text-[18px] leading-[23.4px]">
-          <span className="text-gradient"><a href='/ca/register'>Started</a></span>
+        <p className="font-space font-semibold text-[18px] leading-[23.4px]">
+          <a href='/ca/register' className="text-[#F4F8FB]">Started</a>
         </p>
       </div>
     </div>
@@ -28,4 +28,3 @@ const GetStarted = () => {
 };
 
 export default GetStarted;
-

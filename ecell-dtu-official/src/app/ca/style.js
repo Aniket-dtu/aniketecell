@@ -1,8 +1,8 @@
 const styles = {
   boxWidth: "xl:max-w-[1280px] w-full",
 
-  heading2: "font-poppins font-semibold xs:text-[48px] text-[40px] text-white xs:leading-[76.8px] leading-[66.8px] w-full",
-  paragraph: "font-poppins font-normal text-dimWhite text-[18px]",
+  heading2: "font-space font-bold xs:text-[42px] text-[32px] text-[#F4F8FB] xs:leading-[52px] leading-[42px] w-full",
+  paragraph: "font-inter font-normal text-[#DCE5EC]/85 text-[17px] leading-relaxed",
 
   flexCenter: "flex justify-center items-center",
   flexStart: "flex justify-center items-start",
@@ -16,7 +16,7 @@ const styles = {
 };
 
 export const layout = {
-  section: `flex md:flex-row flex-col `,
+  section: `flex md:flex-row flex-col gap-10`,
   sectionReverse: `flex md:flex-row flex-col-reverse ${styles.paddingY}`,
 
   sectionImgReverse: `flex-1 flex ${styles.flexCenter} md:mr-10 mr-0 md:mt-0 mt-10 relative`,

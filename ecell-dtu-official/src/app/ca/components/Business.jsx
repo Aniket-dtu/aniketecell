@@ -9,15 +9,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const FeatureCard = ({ icon, title, content, index }) => (
-  <div className={`flex flex-row p-6 rounded-[20px] ${index !== features.length - 1 ? "mb-6" : "mb-0"} feature-card`}>
-    <div className={`w-[64px] h-[64px] rounded-full ${styles.flexCenter} bg-dimBlue`}>
-      <Image src={icon} alt="star" className="w-[50%] h-[50%] object-contain" />
+  <div className={`flex flex-row items-start p-6 rounded-2xl ${index !== features.length - 1 ? "mb-5" : "mb-0"} feature-card w-full`}>
+    <div className={`w-[56px] h-[56px] shrink-0 rounded-2xl ${styles.flexCenter} bg-[#153B67]/70 border border-[#6DD6E8]/30`}>
+      <Image src={icon} alt="star" className="w-[45%] h-[45%] object-contain" />
     </div>
-    <div className="flex-1 flex flex-col ml-3">
-      <h4 className="font-poppins font-semibold text-white text-[18px] leading-[23.4px] mb-1">
+    <div className="flex-1 flex flex-col ml-4">
+      <h4 className="font-space font-bold text-[#F4F8FB] text-[18px] leading-[24px] mb-1.5">
         {title}
       </h4>
-      <p className="font-poppins font-normal text-dimWhite text-[16px] leading-[24px]">
+      <p className="font-inter font-normal text-[#DCE5EC]/80 text-[15px] leading-[23px]">
         {content}
       </p>
     </div>
@@ -26,38 +26,42 @@ const FeatureCard = ({ icon, title, content, index }) => (
 
 const Business = () => {
   useEffect(() => {
-    gsap.to("#campus", {
-      x: +10,
-      opacity: 1,
-      duration: 3,
-      opacity:1,
-      scrollTrigger: {
-        trigger: "#campus",
-        start: "top 80%",
-        end: "top 20%",
-        scrub: 1,
-      },
-    });
+    gsap.fromTo(
+      "#campus",
+      { x: -16, opacity: 0.4 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: "#campus",
+          start: "top 85%",
+          once: true,
+        },
+      }
+    );
 
-    gsap.to("#feature", {
-      x: -30,
-      opacity: 1,
-      duration: 3,
-      opacity: 1,
-      scrollTrigger: {
-        trigger: "#feature",
-        start: "top 80%",
-        end:"top 20%",
-        scrub: 1,
-      },
-    });
+    gsap.fromTo(
+      "#feature",
+      { x: 16, opacity: 0.4 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: "#feature",
+          start: "top 85%",
+          once: true,
+        },
+      }
+    );
   }, []);
 
   return (
-    <section id="features" className={layout.section}>
-      <div className={`${layout.sectionInfo} opacity-0`} id="campus">
-        <h2 className={`${styles.heading2} font-OpenSans`}>WHY CAMPUS AMBASSADOR?</h2>
-        <p id="para3" className={`${styles.paragraph} md:w-[50vw] mt-5 font-Poppins`}>
+    <section id="features" className={`${layout.section} items-center py-8 sm:py-12`}>
+      <div className={`${layout.sectionInfo}`} id="campus">
+        <h2 className={styles.heading2}>WHY CAMPUS AMBASSADOR?</h2>
+        <p id="para3" className={`${styles.paragraph} max-w-xl mt-5`}>
           Our program is tailored for enthusiastic, passionate, and brilliant
           college students who share a common vision. We are looking for individuals
           driven to take the lead and make a substantial difference. Your mission
@@ -65,10 +69,10 @@ const Business = () => {
           opportunities, webinars, and much more!
         </p>
 
-        <Button styles={`mt-10 mr-[10vw]`} />
+        <Button styles="mt-8" />
       </div>
 
-      <div id="feature" className={`${layout.sectionImg} opacity-0 flex-col md:w-[50vw]`}>
+      <div id="feature" className={`${layout.sectionImg} flex-col w-full`}>
         {features.map((feature, index) => (
           <FeatureCard key={feature.id} {...feature} index={index} />
         ))}

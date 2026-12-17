@@ -1,8 +1,6 @@
-import styles from '../styles';
-
 const NewFeatures = () => (
-  <div className="flex flex-col ">
-    <p className="mt-[2vh] font-normal text-[18px] text-[#B0B0B0] ">
+  <div className="flex flex-col">
+    <p className="mt-4 font-inter font-normal text-base sm:text-lg text-[#DCE5EC]/85 leading-relaxed">
       Entrepreneurship Talks epitomize inspiration and knowledge
       sharing. These engaging sessions feature accomplished
       entrepreneurs, thought leaders, and industry experts who
@@ -17,7 +15,6 @@ const NewFeatures = () => (
       platform for learning from real-world experiences, sparking
       innovative thinking and empowering individuals to embark
       on their entrepreneurial endeavors with greater confidence.
-
     </p>
   </div>
 );

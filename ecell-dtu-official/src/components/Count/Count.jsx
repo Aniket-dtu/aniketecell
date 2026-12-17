@@ -1,9 +1,9 @@
-"use client"
+"use client";
 import CountCard from "./CountCard";
-import React, { useRef, useEffect } from 'react';
-import { useInView } from 'react-intersection-observer';
+import React, { useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 import { motion, useAnimation } from "framer-motion";
-import CountUp from "react-countup";
+
 export const countCardData = [
   {
     title: `Social Reach`,
@@ -27,35 +27,36 @@ export const countCardData = [
   },
 ];
 
-
-const Count = (props) => {
-  const renderCountCards = countCardData.map((countCard, index) => {
-    return <CountCard countCard={countCard} key={index} />;
-  });
+const Count = () => {
   const controls = useAnimation();
-  const [ref, inView] = useInView({ threshold: 0.01 });
+  const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
+
   useEffect(() => {
     if (inView) {
       controls.start("visible");
     }
   }, [controls, inView]);
+
   return (
-    <>
+    <section className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <motion.div
         ref={ref}
         animate={controls}
         initial="hidden"
-        transition={{ duration: 1 }}
+        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         variants={{
           visible: { opacity: 1, y: 0 },
-          hidden: { opacity: 0, y: 60 },
-        }} className="w-full flex justify-center items-center relative h-full xl:h-[35rem]">
-        <div className="w-full md:w-3/4 lg:w-full grid grid-cols-2 gap-y-16 md:gap-x-4 xl:flex pt-16 md:-mb-12 h-full">
-          {renderCountCards}
+          hidden: { opacity: 0, y: 36 },
+        }}
+        className="max-w-6xl mx-auto"
+      >
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {countCardData.map((countCard, index) => (
+            <CountCard countCard={countCard} key={index} />
+          ))}
         </div>
       </motion.div>
-    </>
-
+    </section>
   );
 };
 

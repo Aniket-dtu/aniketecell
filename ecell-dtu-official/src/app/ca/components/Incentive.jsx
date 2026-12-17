@@ -3,23 +3,28 @@ import styles from "../style";
 import IncentiveCard from "./IncentiveCard";
 import { certificate } from "../assets";
 import Image from "next/image";
+
 const Incentive = () => (
-    <>
-    <section id="clients" className={`${styles.paddingY} ${styles.flexCenter} flex-col relative `}>
-        <div className="absolute z-[0] w-[60%] h-[60%] -right-[50%] rounded-full blue__gradient bottom-40" />
+  <>
+    <section id="clients" className={`${styles.paddingY} ${styles.flexCenter} flex-col relative`}>
+      <div className="w-full text-[#F4F8FB] text-center z-[1] mb-8">
+        <h2 className="text-3xl sm:text-5xl font-bold font-space">INCENTIVES</h2>
+      </div>
 
-        <div className="w-full  text-white text-center z-[1]">
-            <h2 className="text-5xl font-OpenSans" >
-                INCENTIVES
-            </h2>
-        </div>
-
-        <div className="flex md:ml-[7vw] mt-[5vh] flex-wrap  justify-center  w-full feedback-container relative z-[1]">
-            {incentive.map((card) => <IncentiveCard key={card.id} {...card} />)}
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full relative z-[1]">
+        {incentive.map((card) => (
+          <IncentiveCard key={card.id} {...card} />
+        ))}
+      </div>
     </section>
-    <Image src={certificate} className="md:h-[80vh] h-[30vh] md:w-[60vw] w-[80vw] md:ml-[15vw] mx-auto" alt=""></Image>
-    </>
+    <div className="my-10 flex justify-center">
+      <Image
+        src={certificate}
+        className="w-full max-w-3xl h-auto rounded-2xl border border-[#BFE8F2]/20 shadow-[0_24px_60px_rgba(4,11,22,0.75)]"
+        alt="Campus Ambassador Certificate"
+      />
+    </div>
+  </>
 );
 
 export default Incentive;

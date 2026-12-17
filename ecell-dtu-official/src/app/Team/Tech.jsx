@@ -1,42 +1,30 @@
-import React from 'react';
+import React from "react";
 import Card from "./PatCard";
 
 export default function Tech() {
-    const Faculty = [
-        { name: 'Prof Manish', title: 'Faculty Advisor', image: "/images/Manish.png" },
-    ];
-    const Co = [
-        { name: 'Dr. Anup Mandpura', title: 'Co-Faculty Advisor', image: "/images/Sanjay.png" },
-        { name: 'Prof. Sanjay Patidar', title: 'Co-Faculty Advisor', image: "/images/Anup.png" },
-    ];
+  const Faculty = [
+    { name: "Prof Manish", title: "Faculty Advisor", image: "/images/manish.png" },
+  ];
+  const Co = [
+    { name: "Dr. Anup Mandpura", title: "Co-Faculty Advisor", image: "/images/sanjay.png" },
+    { name: "Prof. Sanjay Patidar", title: "Co-Faculty Advisor", image: "/images/anup.png" },
+  ];
 
-
-
-    return (
-        <div className='bg-black'>
-            <h1 className='text-white text-4xl md:text-5xl font-semibold font-Poppins text-center pb-12 pt-32 bg-black'>OUR PATRONAGE</h1>
-            <div className='flex flex-col md:flex-row w-full justify-around'>
-                {Faculty.map((person, index) => (
-                    <Card
-                        key={index}
-                        name={person.name}
-                        title={person.title}
-                        image={person.image}
-                    />
-                ))}
-
-            </div>
-            <div className='flex flex-col md:flex-row w-full justify-around'>
-                {Co.map((person, index) => (
-                    <Card
-                        key={index}
-                        name={person.name}
-                        title={person.title}
-                        image={person.image}
-                    />
-                ))}
-
-            </div>
-        </div>
-    );
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col items-center w-full space-y-12">
+      <h2 className="text-[#F4F8FB] text-3xl md:text-5xl font-bold font-space text-center tracking-tight">
+        OUR PATRONAGE
+      </h2>
+      <div className="flex flex-wrap justify-center gap-8 w-full">
+        {Faculty.map((person, index) => (
+          <Card key={index} name={person.name} title={person.title} image={person.image} />
+        ))}
+      </div>
+      <div className="flex flex-wrap justify-center gap-8 w-full">
+        {Co.map((person, index) => (
+          <Card key={index} name={person.name} title={person.title} image={person.image} />
+        ))}
+      </div>
+    </div>
+  );
 }

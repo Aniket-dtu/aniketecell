@@ -5,48 +5,42 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+
 const Stats = () => {
   const counters = useRef([]);
   useEffect(() => {
     counters.current.forEach((counter, index) => {
-      const statValue = stats[index].value; // Assuming your `stats` has a `value` field
+      if (!counter) return;
+      const statValue = parseInt(stats[index].value, 10) || 0;
       gsap.fromTo(
         counter,
         { innerText: 0 },
         {
           innerText: statValue,
-          duration: 2,
+          duration: 1.8,
           ease: "power3.out",
-          snap: { innerText: 1 }, // Rounds to integers
-          // onUpdate: function () {
-          //   counter.innerText = Math.round(this.targets()[0].innerText);
-          // },
+          snap: { innerText: 1 },
           scrollTrigger: {
             trigger: counter,
-            start: "top 90%", // Animation starts when the element is 80% into the viewport
-            toggleActions: "play none none none", // Play animation only once
+            start: "top 90%",
+            toggleActions: "play none none none",
           },
         }
       );
-
     });
   }, []);
+
   return (
-    <section
-      className={`${styles.flexCenter} flex-row flex-wrap sm:mb-20 mb-6`}
-    >
+    <section className={`${styles.flexCenter} flex-row flex-wrap gap-6 sm:mb-20 mb-10 py-6`}>
       {stats.map((stat, index) => (
         <div
           key={stat.id}
-          className="flex-1 flex justify-start items-center flex-row m-3"
+          className="flex-1 min-w-[200px] summit-glass rounded-2xl px-6 py-5 flex justify-center items-center flex-row"
         >
-          <h4
-            className="font-poppins font-semibold xs:text-[40.89px] text-[30.89px] xs:leading-[53.16px] leading-[43.16px] text-white"
-          >
-            <h4 ref={(el) => (counters.current[index] = el)}>0</h4>
-          </h4>
-          <h4 className="font-poppins font-semibold xs:text-[40.89px] text-[30.89px] xs:leading-[53.16px] leading-[43.16px] text-white">+</h4>
-          <p className="font-poppins font-normal xs:text-[20.45px] text-[15.45px] xs:leading-[26.58px] leading-[21.58px] text-gradient uppercase ml-3">
+          <span className="font-space font-bold xs:text-[40px] text-[30px] text-[#F4BD43]">
+            <span ref={(el) => (counters.current[index] = el)}>0</span>+
+          </span>
+          <p className="font-space font-medium xs:text-[18px] text-[15px] text-gradient-summit uppercase ml-3">
             {stat.title}
           </p>
         </div>

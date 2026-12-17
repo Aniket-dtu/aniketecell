@@ -1,75 +1,63 @@
-"use client"
-import React, { useRef, useEffect } from 'react';
-import { useInView } from 'react-intersection-observer';
-import { motion, useAnimation } from "framer-motion";
-import Image from 'next/image';
-import Insta from '../../../public/images/instagram.png';
-import Linkedin from '../../../public/images/linkedin.png';
-import Profile from '../../../public/images/igl.png';
-import Blob from "../../../public/images/blob.png";
+"use client";
+import React from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Insta from "../../../public/images/instagram.png";
+import Linkedin from "../../../public/images/linkedin.png";
 
 export default function Card({ name, title, instagram, linkedin, image }) {
-    const controls = useAnimation();
-    const [ref, inView] = useInView({ threshold: 0.8 });
-    useEffect(() => {
-        if (inView) {
-            controls.start("visible");
-        }
-    }, [controls, inView]);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="summit-glass glass-panel-hover rounded-3xl p-6 w-full max-w-[300px] flex flex-col items-center text-center group"
+    >
+      {/* Portrait Container */}
+      <div className="relative w-48 h-48 rounded-2xl overflow-hidden bg-gradient-to-b from-[#153B67]/70 to-[#071426] border border-[#BFE8F2]/20 mb-5 flex items-end justify-center">
+        <div
+          className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full bg-[#6DD6E8]/20 blur-2xl"
+          aria-hidden="true"
+        />
+        <Image
+          src={image}
+          alt={name}
+          width={400}
+          height={400}
+          className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
 
-    return (
-        <motion.div
-            ref={ref}
-            animate={controls}
-            initial="hidden"
-            transition={{ duration: 1 }}
-            variants={{
-                visible: { opacity: 1, y: 0 },
-                hidden: { opacity: 0, y: 60 },
-            }} className='flex flex-col mt-12'>
-            <div>
-                <Image src={Blob} alt='' className="relative m-auto bg-center custom-background" width={240} height={240} />
-                <Image
-                    src={image}
-                    alt="Your Image Alt Text"
-                    width={600}
-                    height={600}
-                    className='w-[240px] relative m-auto -top-60 h-fit -mb-80'
-                />
-            </div>
-            <details
-                className="group p-6 w-fit mx-auto mt-24 xl:mt-28 md:mx-4 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex cursor-pointer items-center justify-between gap-1.5">
-                    <div className='flex flex-col'>
-                        <p className="text-3xl font-bold text-white sm:text-4xl mx-4">{name}</p>
-                        <p className="text-sm md:text-lg mt-1 font-semibold uppercase tracking-widest text-violet-200 mx-4">{title}</p>
-                    </div>
-                    <span className="shrink-0 rounded-full p-1.5 text-gray-900 sm:p-3">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-12 w-12 shrink-0 transition duration-300 group-open:-rotate-45 bg-black"
-                            viewBox="0 0 20 20"
-                            fill="white"
-                        >
-                            <path
-                                fillRule="evenodd"
-                                d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
-                                clipRule="evenodd"
-                            />
-                        </svg>
-                    </span>
-                </summary>
-                <div className="flex justify-between items-center transition-all">
-                    <span className="flex flex-row justify-around py-4 w-full px-4">
-                        <a href={instagram} target="_blank" rel="noopener noreferrer">
-                            <Image alt={name} src={Insta} width={50} height={50} className='mx-auto my-1 hover:opacity-50' />
-                        </a>
-                        <a href={linkedin} target="_blank" rel="noopener noreferrer">
-                            <Image alt={name} src={Linkedin} width={50} height={50} className='mx-auto my-1 hover:opacity-50' />
-                        </a>
-                    </span>
-                </div>
-            </details>
-        </motion.div>
-    )
+      {/* Info */}
+      <h3 className="text-xl sm:text-2xl font-bold text-[#F4F8FB] font-space tracking-tight">
+        {name}
+      </h3>
+      <p className="text-xs sm:text-sm mt-1.5 font-semibold uppercase tracking-[0.14em] text-[#F4BD43] font-inter">
+        {title}
+      </p>
+
+      {/* Social Links */}
+      <div className="mt-5 pt-4 border-t border-[#BFE8F2]/12 w-full flex items-center justify-center gap-4">
+        <a
+          href={instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} Instagram`}
+          className="p-2 rounded-xl bg-[#071426]/65 border border-[#BFE8F2]/15 hover:border-[#6DD6E8]/50 hover:bg-[#153B67]/60 transition-all"
+        >
+          <Image alt={name} src={Insta} width={24} height={24} className="w-5 h-5 object-contain" />
+        </a>
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} LinkedIn`}
+          className="p-2 rounded-xl bg-[#071426]/65 border border-[#BFE8F2]/15 hover:border-[#6DD6E8]/50 hover:bg-[#153B67]/60 transition-all"
+        >
+          <Image alt={name} src={Linkedin} width={24} height={24} className="w-5 h-5 object-contain" />
+        </a>
+      </div>
+    </motion.div>
+  );
 }

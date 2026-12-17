@@ -1,30 +1,33 @@
 import './globals.css'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import { SpeedInsights } from "@vercel/speed-insights/next"
-
-const inter = Inter({ 
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-})
+import SummitBackdrop from "@/components/SummitBackdrop"
 
 export const metadata = {
-  title: 'E-Cell DTU | Fostering the Spirit of Entrepreneurship',
-  description: 'Entrepreneurship Cell, Delhi Technological University - Fostering innovation, accelerating student startups, and building a world-class venture ecosystem.',
+  title: "E-Cell | Fostering the Spirit of Entrepreneurship",
+  description:
+    "Entrepreneurship Cell — fostering innovation, accelerating student startups, and building a world-class venture ecosystem.",
+  openGraph: {
+    title: "E-Cell | Fostering the Spirit of Entrepreneurship",
+    description:
+      "Empowering the next generation of founders, disruptors, and visionary leaders. E-Summit '27 — Where the Known Ends, 5–7 February.",
+    type: "website",
+  },
+}
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#071426",
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable} dark`}>
-      <body className={`${plusJakartaSans.className} bg-[#030305] text-[#F5F5F7] antialiased selection:bg-indigo-500/30 selection:text-white overflow-x-hidden`}>
-        {children}
+    <html lang="en" className="dark overflow-x-clip">
+      <body className="bg-[#071426] text-[#F4F8FB] font-inter antialiased selection:bg-[#F4BD43]/30 selection:text-[#F4F8FB] overflow-x-clip relative min-h-screen">
+        <SummitBackdrop />
+        <div className="relative z-0 min-h-screen flex flex-col">
+          {children}
+        </div>
         <SpeedInsights />
       </body>
     </html>

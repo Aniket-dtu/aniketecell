@@ -1,25 +1,18 @@
 import { quotes } from "../assets";
 import Image from "next/image";
-const FeedbackCard = ({ content, name, title, img }) => (
-  <div className="flex justify-around flex-col px-10 py-12 rounded-[20px]  max-w-[370px]  my-5 feedback-card">
-    <Image src={quotes} alt="double_quotes" className="w-[42.6px] h-[27.6px] object-contain" />
-    <p className="font-poppins font-normal text-[18px] leading-[32.4px] text-white my-10">
+
+const FeedbackCard = ({ content, name, title }) => (
+  <div className="summit-glass glass-panel-hover flex justify-between flex-col px-8 py-10 rounded-3xl max-w-[370px] my-4">
+    <Image src={quotes} alt="double_quotes" className="w-[38px] h-[25px] object-contain opacity-80" />
+    <p className="font-inter font-normal text-base leading-relaxed text-[#DCE5EC]/90 my-8">
       {content}
     </p>
 
-    <div className="flex flex-row">
-      {/* <Image src={img} alt={name} className="w-[48px] h-[48px] rounded-full" /> */}
-      <div className="flex flex-col ml-4">
-        <h4 className="font-poppins font-semibold text-[20px] leading-[32px] text-white">
-          {name}
-        </h4>
-        <p className="font-poppins font-normal text-[16px] leading-[24px] text-dimWhite">
-          {title}
-        </p>
-      </div>
+    <div className="flex flex-col pt-4 border-t border-[#BFE8F2]/12">
+      <h4 className="font-space font-bold text-lg text-[#F4F8FB]">{name}</h4>
+      <p className="font-inter font-normal text-sm text-[#F4BD43]">{title}</p>
     </div>
   </div>
 );
-
 
 export default FeedbackCard;

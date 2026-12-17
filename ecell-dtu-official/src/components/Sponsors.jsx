@@ -1,31 +1,37 @@
-"use client"
-import React, { useRef, useEffect } from 'react';
-import { useInView } from 'react-intersection-observer';
+"use client";
+import React, { useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 import { motion, useAnimation } from "framer-motion";
-import Image from "next/image"
-import Marquee from 'react-fast-marquee';
-import adobe from "../../public/images/adobe.png"
-import amar from "../../public/images/amar.png"
-import ayouth from "../../public/images/ayouth.png"
-import bombay from "../../public/images/bombay.png"
-import coding from "../../public/images/coding.png"
-import digit from "../../public/images/digit.png"
-import sober from "../../public/images/sober.png"
-import haldiram from "../../public/images/haldiram.png"
-import havells from "../../public/images/havells.png"
-import igl from "../../public/images/igl.png"
-import paycio from "../../public/images/paycio.png"
-import newdelhi from "../../public/images/newdelhi.jpeg"
-import ntpc from "../../public/images/ntpc.png"
-import one from "../../public/images/one.png"
-import ongc from "../../public/images/ongc.png"
-import unstop from "../../public/images/unstop.png"
-import pvr from "../../public/images/pvr.png"
+import Image from "next/image";
+import Marquee from "react-fast-marquee";
+
+const rowOneSponsors = [
+  { src: "/images/adobe.png", alt: "Adobe" },
+  { src: "/images/amar.png", alt: "Amar Ujala" },
+  { src: "/images/ayouth.png", alt: "Ayouthveda" },
+  { src: "/images/bombay.png", alt: "Bombay Shaving Company" },
+  { src: "/images/coding.png", alt: "Coding Ninjas" },
+  { src: "/images/digit.png", alt: "Digit" },
+  { src: "/images/sober.png", alt: "Sober" },
+  { src: "/images/haldiram.png", alt: "Haldiram's" },
+  { src: "/images/paycio.png", alt: "Paycio" },
+];
+
+const rowTwoSponsors = [
+  { src: "/images/havells.png", alt: "Havells" },
+  { src: "/images/igl.png", alt: "IGL" },
+  { src: "/images/newdelhi.jpeg", alt: "New Delhi" },
+  { src: "/images/ntpc.png", alt: "NTPC" },
+  { src: "/images/one.png", alt: "One" },
+  { src: "/images/ongc.png", alt: "ONGC" },
+  { src: "/images/unstop.png", alt: "Unstop" },
+  { src: "/images/pvr.png", alt: "PVR" },
+];
 
 export default function Quotes() {
-
   const controls = useAnimation();
-  const [ref, inView] = useInView({ threshold: 0.8 });
+  const [ref, inView] = useInView({ threshold: 0.05 });
+
   useEffect(() => {
     if (inView) {
       controls.start("visible");
@@ -33,41 +39,66 @@ export default function Quotes() {
   }, [controls, inView]);
 
   return (
-    <motion.div
+    <motion.section
       ref={ref}
       animate={controls}
       initial="hidden"
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       variants={{
         visible: { opacity: 1, y: 0 },
-        hidden: { opacity: 0, y: 60 },
-      }} className="mt-64 md:mt-80 mb-36 md:mb-48">
-      <div className='text-white text-4xl md:text-6xl font-semibold text-center -mt-36 mb-12 md:mb-24 font-Poppins'>SPONSORS</div>
-      <div className="h-auto flex items-center w-screen my-8">
-        <Marquee className="py-2 flex gap-4" speed={180}>
-          <Image alt="" src={adobe} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={amar} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={ayouth} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={bombay} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={coding} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={digit} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={sober} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={haldiram} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={paycio} className="h-32 my-2 w-32 object-contain mx-24" />
-        </Marquee>
+        hidden: { opacity: 0, y: 28 },
+      }}
+      className="relative z-10 py-20 sm:py-28 overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto px-4 text-center mb-12 sm:mb-16">
+        <span className="text-xs font-space font-semibold tracking-[0.22em] uppercase text-[#6DD6E8]">
+          Partners &amp; Ecosystem
+        </span>
+        <h2 className="mt-3 text-[#F4F8FB] text-3xl sm:text-4xl md:text-5xl font-bold font-space tracking-tight uppercase">
+          Sponsors
+        </h2>
       </div>
-      <div className="h-16 flex items-center w-screen my-8">
-        <Marquee className="py-2 flex gap-4" speed={180} direction="right">
-          <Image alt="" src={havells} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={igl} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={newdelhi} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={ntpc} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={one} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={ongc} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={unstop} className="h-32 my-2 w-32 object-contain mx-24" />
-          <Image alt="" src={pvr} className="h-32 my-2 w-32 object-contain mx-24" />
-        </Marquee>
+
+      {/* Pause marquee when outside viewport to preserve scroll performance */}
+      <div className="space-y-6 py-8 bg-[#102D4A]/45 border-y border-[#BFE8F2]/12">
+        <div className="w-full overflow-hidden">
+          <Marquee play={inView} className="py-2" speed={95} pauseOnHover gradient gradientColor="#071426" gradientWidth={64}>
+            {rowOneSponsors.map((logo) => (
+              <div
+                key={logo.alt}
+                className="mx-5 sm:mx-8 flex items-center justify-center h-24 w-44 rounded-2xl bg-[#F4F8FB]/95 border border-[#BFE8F2]/40 px-5 py-3 shadow-[0_8px_24px_rgba(4,11,22,0.35)]"
+              >
+                <Image
+                  alt={logo.alt}
+                  src={logo.src}
+                  width={140}
+                  height={72}
+                  className="max-h-16 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </Marquee>
+        </div>
+
+        <div className="w-full overflow-hidden">
+          <Marquee play={inView} className="py-2" speed={95} direction="right" pauseOnHover gradient gradientColor="#071426" gradientWidth={64}>
+            {rowTwoSponsors.map((logo) => (
+              <div
+                key={logo.alt}
+                className="mx-5 sm:mx-8 flex items-center justify-center h-24 w-44 rounded-2xl bg-[#F4F8FB]/95 border border-[#BFE8F2]/40 px-5 py-3 shadow-[0_8px_24px_rgba(4,11,22,0.35)]"
+              >
+                <Image
+                  alt={logo.alt}
+                  src={logo.src}
+                  width={140}
+                  height={72}
+                  className="max-h-16 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </Marquee>
+        </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 }

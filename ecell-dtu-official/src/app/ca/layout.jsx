@@ -1,25 +1,15 @@
-import { Inter } from 'next/font/google';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import Navbar from '@/components/Navbar';
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-    title: 'E-Cell DTU',
-    description: 'Entrepreneurship Cell, DTU is an initiative to empower the youth of the nation to spur the hidden entrepreneur in them.',
+  title: 'E-Cell DTU',
+  description: 'Entrepreneurship Cell, DTU is an initiative to empower the youth of the nation to spur the hidden entrepreneur in them.',
 };
 
-export default function RootLayout({ children }) {
-    return (
-        <html lang="en">
-            <head>
-                <title>{metadata.title}</title>
-                <meta name="description" content={metadata.description} />
-            </head>
-            <body className={inter.className}>
-                <Navbar />
-                <main>{children}</main>
-                <SpeedInsights />
-            </body>
-        </html>
-    );
+export default function CALayout({ children }) {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 pt-24 sm:pt-28">{children}</main>
+    </div>
+  );
 }

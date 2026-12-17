@@ -5,9 +5,8 @@ import axios from 'axios';
 const TasksList = () => {
   const [tasks, setTasks] = useState([]);
   const [submittedTasks, setSubmittedTasks] = useState([]);
-  const [submissionLinks, setSubmissionLinks] = useState({}); // To store Google Drive links for each task
+  const [submissionLinks, setSubmissionLinks] = useState({});
 
-  // Fetch tasks from the backend
   useEffect(() => {
     const fetchTasks = async () => {
       try {
@@ -21,7 +20,6 @@ const TasksList = () => {
     fetchTasks();
   }, []);
 
-  // Fetch submitted tasks from the backend
   useEffect(() => {
     const fetchSubmittedTasks = async () => {
       try {
@@ -29,10 +27,9 @@ const TasksList = () => {
           headers: {
             'Content-Type': 'application/json',
           },
-          withCredentials: true, // Include cookies for auth
+          withCredentials: true,
         });
-        // Assuming the response contains an array of submitted task IDs
-        setSubmittedTasks(response.data.submittedTasks.map((task) => task.taskId._id)); // Extracting task IDs
+        setSubmittedTasks(response.data.submittedTasks.map((task) => task.taskId._id));
       } catch (error) {
         console.error('Error fetching submitted tasks:', error);
       }
@@ -41,32 +38,27 @@ const TasksList = () => {
     fetchSubmittedTasks();
   }, []);
 
-  // Handle input change for Google Drive link
   const handleInputChange = (taskId, value) => {
     setSubmissionLinks((prevLinks) => ({
       ...prevLinks,
-      [taskId]: value, // Store the link for each task
+      [taskId]: value,
     }));
   };
 
-  // Handle task submission
   const handleSubmitTask = async (taskId) => {
     try {
       const response = await axios.post(
         `https://ecell-orcin.vercel.app/user/submit-task/${taskId}`,
-        { submission: submissionLinks[taskId] }, // Send the Google Drive link as submission
+        { submission: submissionLinks[taskId] },
         {
           headers: {
             'Content-Type': 'application/json',
           },
-          withCredentials: true, // Include cookies for auth
+          withCredentials: true,
         }
       );
 
-      // Check if the submission was successful
       if (response.status === 200) {
-        console.log('Task submitted successfully:', response.data);
-        // Add the taskId to the submitted tasks state
         setSubmittedTasks((prevSubmittedTasks) => [...prevSubmittedTasks, taskId]);
       } else {
         console.error('Failed to submit task:', response.data);
@@ -76,52 +68,56 @@ const TasksList = () => {
     }
   };
 
-  console.log("googlesyb", submissionLinks);
   return (
-    <div id="profile" className=' w-[100vw] h-[100vh]'>
-      <div className="container mt-[8vh] mx-auto p-4">
-        <h1 className="text-5xl font-bold my-[5vh] text-white text-center">All Tasks</h1>
+    <div id="profile" className="min-h-screen px-4 py-10 max-w-6xl mx-auto">
+      <div className="text-center mb-8">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#153B67]/60 border border-[#6DD6E8]/25 text-[11px] font-space uppercase tracking-widest text-[#BFE8F2] mb-3">
+          Campus Ambassador
+        </span>
+        <h1 className="text-3xl sm:text-5xl font-bold font-space text-[#F4F8FB]">All Tasks</h1>
+      </div>
 
-        {/* Responsive table */}
-        <div className=" rounded-xl overflow-x-auto h-[70vh] md:h-[60vh]">
-          <table className="min-w-full bg-black/40 shadow-md rounded-lg ">
+      <div className="summit-glass-deep rounded-3xl overflow-hidden">
+        <div className="overflow-x-auto max-h-[65vh]">
+          <table className="min-w-full text-left border-collapse">
             <thead>
-              <tr className='text-xl'>
-                <th className="py-2 px-4 border-b font-semibold text-gray-300 text-left">Title</th>
-                <th className="py-2 px-4 border-b  font-semibold  text-gray-300 text-left">Description</th>
-                <th className="py-2 px-4 border-b font-semibold  text-gray-300 text-left">Points</th>
-                <th className="py-2 px-4 border-b  font-semibold  text-gray-300 text-left">Submit</th>
+              <tr className="bg-[#153B67]/60 border-b border-[#BFE8F2]/15 text-xs font-space uppercase tracking-widest text-[#BFE8F2]">
+                <th className="py-4 px-5">Title</th>
+                <th className="py-4 px-5">Description</th>
+                <th className="py-4 px-5">Points</th>
+                <th className="py-4 px-5">Submit</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-[#BFE8F2]/10 font-inter">
               {tasks.map((task) => (
-                <tr key={task._id} className="hover:bg-gray-700/60">
-                  <td className="py-2 px-4 border-b text-gray-100 text-lg font-medium">{task.title}</td>
-                  <td className="p-2 border-b w-full sm:w-[50vw] overflow-y-auto text-gray-100 text-lg font-medium">
-                    <p className="whitespace-pre-line">
-
-                      {task.description}
-                    </p>
+                <tr key={task._id} className="hover:bg-[#153B67]/30 transition-colors">
+                  <td className="py-4 px-5 text-[#F4F8FB] font-semibold align-top">
+                    {task.title}
                   </td>
-
-                  <td className="py-2 px-4 border-b text-blue-500 font-bold">{task.points}</td>
-                  <td className="py-2 px-4 border-b">
+                  <td className="py-4 px-5 text-[#DCE5EC]/85 text-sm sm:text-base max-w-xl align-top">
+                    <p className="whitespace-pre-line">{task.description}</p>
+                  </td>
+                  <td className="py-4 px-5 text-[#F4BD43] font-bold font-space align-top">
+                    {task.points}
+                  </td>
+                  <td className="py-4 px-5 min-w-[220px] align-top">
                     {!submittedTasks.includes(task._id) && (
                       <input
                         type="text"
-                        className="border bg-transparent text-gray-200 border-gray-300 p-2 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+                        className="summit-input mb-2 text-sm"
                         placeholder="Google Drive link"
-                        value={submissionLinks[task._id] || ''} // Value from state
-                        onChange={(e) => handleInputChange(task._id, e.target.value)} // Input change handler
+                        value={submissionLinks[task._id] || ''}
+                        onChange={(e) => handleInputChange(task._id, e.target.value)}
                       />
                     )}
                     <button
                       onClick={() => handleSubmitTask(task._id)}
-                      className={`w-full px-4 py-2 font-semibold rounded-md transition duration-200 ${submittedTasks.includes(task._id)
-                          ? 'bg-gray-600/90 text-gray-100'
-                          : 'bg-blue-600/90 text-white hover:bg-blue-700'
-                        }`}
-                      disabled={submittedTasks.includes(task._id) || !submissionLinks[task._id]} // Disable when submitted or no link
+                      className={`w-full px-4 py-2.5 font-space font-semibold text-sm rounded-xl transition ${
+                        submittedTasks.includes(task._id)
+                          ? 'bg-[#153B67]/60 text-[#BFE8F2] border border-[#6DD6E8]/30 cursor-not-allowed'
+                          : 'summit-btn-primary'
+                      }`}
+                      disabled={submittedTasks.includes(task._id) || !submissionLinks[task._id]}
                     >
                       {submittedTasks.includes(task._id) ? 'Submitted' : 'Submit Task'}
                     </button>
@@ -130,16 +126,17 @@ const TasksList = () => {
               ))}
             </tbody>
           </table>
-
-        </div>
-        <div className='text-center text-white mt-[2vh] text-lg'>
-          <a href="/ca/profile" className='hover:text-blue-400 hover:text-xl'>Visit Profile</a>
-        </div>
-        <div className='text-center text-white mt-[2vh] text-lg'>
-          <a href="/ca/leaderboard" className='hover:text-blue-400 hover:text-xl'>Visit Leaderboard</a>
         </div>
       </div>
 
+      <div className="flex justify-center gap-4 mt-8">
+        <a href="/ca/profile" className="summit-btn-secondary px-5 py-2.5 text-sm">
+          Visit Profile
+        </a>
+        <a href="/ca/leaderboard" className="summit-btn-secondary px-5 py-2.5 text-sm">
+          Visit Leaderboard
+        </a>
+      </div>
     </div>
   );
 };

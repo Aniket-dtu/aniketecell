@@ -1,178 +1,243 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import HeroBackground from "./HeroBackground";
+import Image from "next/image";
+import Logo from "../../public/images/logo.png";
 
 export default function Hero() {
-  const containerRef = useRef(null);
-
   return (
-    <section 
-      ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-between overflow-hidden pt-36 sm:pt-40 md:pt-44 pb-12 px-4 sm:px-6 lg:px-8"
-    >
-      {/* 3D WebGL Interactive Generative Background */}
-      <HeroBackground />
+    <section className="relative min-h-[100svh] flex flex-col items-center justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-10">
+      {/* Top spacer to keep layout balanced under floating navbar */}
+      <div className="h-1 sm:h-2" aria-hidden="true" />
 
-      {/* Main Foreground Container */}
-      <div className="max-w-6xl mx-auto text-center z-20 flex flex-col items-center relative w-full my-auto">
-        {/* Elite Institutional Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/[0.08] bg-[#080A12]/80 backdrop-blur-xl mb-6 sm:mb-8 text-xs font-semibold tracking-wider uppercase text-zinc-300 shadow-[0_4px_24px_rgba(0,0,0,0.5)] hover:border-white/20 transition-colors"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
-          </span>
-          <span>Delhi Technological University • E-Cell</span>
-        </motion.div>
+      {/* Centered Glowing E-Cell Logo with Orbital Light Ring & Editorial Stack */}
+      <div
+        id="hero-stage-inner"
+        className="max-w-5xl mx-auto w-full my-auto py-3 sm:py-6 z-20 flex flex-col items-center text-center will-change-transform"
+      >
+        <h1 className="sr-only">E-Cell — Fostering The Spirit of Entrepreneurship</h1>
 
-        {/* Main Heading with Mastered Editorial Typography */}
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold tracking-[-0.03em] text-[#F5F5F7] uppercase font-jakarta leading-[1.08] max-w-5xl drop-shadow-[0_4px_25px_rgba(0,0,0,0.9)]"
-        >
-          Fostering The Spirit of{" "}
-          <span className="inline-block relative">
-            <span className="bg-gradient-to-r from-white via-sky-100 to-blue-300 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(56,189,248,0.5)]">
-              Entrepreneurship
-            </span>
-          </span>
-        </motion.h1>
+        {/* Glowing Logo Stage */}
+        <div className="relative flex items-center justify-center px-6 py-6 sm:px-14 sm:py-9 max-w-full">
+          {/* Seamless dark midnight contrast behind logo */}
+          <div
+            className="pointer-events-none absolute -inset-8 sm:-inset-16"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(7, 20, 38, 0.72) 0%, rgba(7, 20, 38, 0.32) 52%, transparent 100%)",
+            }}
+            aria-hidden="true"
+          />
 
-        {/* Art-Directed Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-zinc-200/90 max-w-2xl font-inter leading-relaxed font-normal px-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
-        >
-          Empowering the next generation of founders, disruptors, and visionary leaders. 
-          DTU&apos;s catalyst for breakthrough venture ideas, angel capital mentorship, and institutional innovation.
-        </motion.p>
+          {/* Breathing GPU-composited Gold + Cyan Aura */}
+          <div
+            className="pointer-events-none absolute -inset-4 sm:-inset-10 animate-ecell-glow"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(109, 214, 232, 0.32) 0%, rgba(244, 189, 67, 0.18) 46%, transparent 100%)",
+            }}
+            aria-hidden="true"
+          />
 
-        {/* Redesigned Button Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4 w-full"
-        >
-          {/* Primary CTA with sophisticated blue-to-indigo gradient and subtle glow */}
-          <a
-            href="#about"
-            className="group relative inline-flex items-center justify-center px-8 py-4 rounded-xl text-white font-semibold font-jakarta text-sm sm:text-base tracking-wide transition-all duration-300 overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 shadow-[0_0_25px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(99,102,241,0.5)] hover:scale-[1.02] active:scale-[0.98] border border-blue-400/25"
+          {/* Tilted Orbital Gold-to-Cyan Light Ring framing the Logo */}
+          <svg
+            viewBox="0 0 760 240"
+            className="pointer-events-none absolute inset-0 w-full h-full scale-[1.12] sm:scale-[1.24] animate-ecell-glow overflow-visible"
+            fill="none"
+            aria-hidden="true"
           >
-            <span className="relative z-10 flex items-center gap-2">
-              Discover Ecosystem
-              <svg 
-                className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <defs>
+              <linearGradient id="ecellOrbitGrad" x1="0%" y1="45%" x2="100%" y2="55%">
+                <stop offset="0%" stopColor="#F4BD43" stopOpacity="0.1" />
+                <stop offset="14%" stopColor="#F4BD43" stopOpacity="0.95" />
+                <stop offset="35%" stopColor="#F4F8FB" stopOpacity="0.65" />
+                <stop offset="70%" stopColor="#6DD6E8" stopOpacity="0.8" />
+                <stop offset="92%" stopColor="#BFE8F2" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#6DD6E8" stopOpacity="0.05" />
+              </linearGradient>
+              <radialGradient id="goldFlare" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFF7DB" stopOpacity="1" />
+                <stop offset="35%" stopColor="#F4BD43" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#F4BD43" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="cyanFlare" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                <stop offset="40%" stopColor="#6DD6E8" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#6DD6E8" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Primary luminous tilted ellipse */}
+            <ellipse
+              cx="380"
+              cy="120"
+              rx="335"
+              ry="72"
+              transform="rotate(-5 380 120)"
+              stroke="url(#ecellOrbitGrad)"
+              strokeWidth="2"
+            />
+            {/* Soft inner orbital echo */}
+            <ellipse
+              cx="380"
+              cy="120"
+              rx="335"
+              ry="72"
+              transform="rotate(-5 380 120)"
+              stroke="url(#ecellOrbitGrad)"
+              strokeWidth="6"
+              strokeOpacity="0.22"
+            />
+
+            {/* Left warm gold orbital flare */}
+            <circle cx="56" cy="144" r="24" fill="url(#goldFlare)" />
+            {/* Right cool cyan flare */}
+            <circle cx="696" cy="108" r="18" fill="url(#cyanFlare)" />
+          </svg>
+
+          {/* Animated starlight glints on the logo & ring */}
+          <span
+            className="pointer-events-none absolute left-[6%] top-[54%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFF7DB] shadow-[0_0_16px_5px_rgba(244,189,67,0.85)] animate-ecell-sparkle"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute right-[24%] bottom-[34%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#F4F8FB] shadow-[0_0_14px_4px_rgba(109,214,232,0.9)] animate-ecell-sparkle"
+            style={{ animationDelay: "1.4s" }}
+            aria-hidden="true"
+          />
+
+          {/* Base crisp logo */}
+          <Image
+            src={Logo}
+            alt="E-Cell"
+            priority
+            className="relative z-10 w-[225px] xs:w-[275px] sm:w-[390px] md:w-[470px] lg:w-[530px] h-auto object-contain brightness-110"
+            style={{
+              filter:
+                "drop-shadow(0 8px 20px rgba(7, 20, 38, 0.9)) drop-shadow(0 0 18px rgba(109, 214, 232, 0.75)) drop-shadow(0 0 42px rgba(244, 189, 67, 0.36))",
+            }}
+          />
+
+          {/* Breathing glowing highlight layer (GPU opacity-only animation) */}
+          <Image
+            src={Logo}
+            alt=""
+            aria-hidden="true"
+            priority
+            className="pointer-events-none absolute z-10 w-[225px] xs:w-[275px] sm:w-[390px] md:w-[470px] lg:w-[530px] h-auto object-contain brightness-125 mix-blend-screen animate-ecell-glow"
+            style={{
+              filter: "drop-shadow(0 0 22px rgba(109, 214, 232, 0.85))",
+            }}
+          />
+        </div>
+
+        <p className="mt-2 text-lg sm:text-2xl md:text-[1.75rem] font-space font-semibold text-[#F4F8FB] max-w-2xl drop-shadow-[0_4px_18px_rgba(7,20,38,0.98)]">
+          Fostering The Spirit of{" "}
+          <span className="text-gradient-summit">Entrepreneurship</span>
+        </p>
+
+        <p className="mt-2.5 text-sm sm:text-base md:text-lg text-[#C8D5E0] max-w-2xl font-inter leading-relaxed drop-shadow-[0_3px_14px_rgba(7,20,38,0.98)]">
+          Empowering the next generation of founders, disruptors, and visionary leaders.
+          A catalyst for breakthrough venture ideas, angel capital mentorship, and innovation.
+        </p>
+
+        {/* Actions */}
+        <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 w-full">
+          <a
+            href="#upcoming-events"
+            className="summit-btn-primary group px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base tracking-wide"
+          >
+            <span>Explore E-Summit &apos;27</span>
+            <svg
+              className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
           </a>
 
-          {/* Secondary CTA: Minimal dark glass with border highlight */}
+          <a
+            href="#about"
+            className="summit-btn-secondary px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base tracking-wide"
+          >
+            Discover Ecosystem
+          </a>
+
           <a
             href="#explore"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-white/[0.12] bg-[#080A12]/60 hover:bg-white/[0.06] text-[#F5F5F7] font-semibold font-jakarta text-sm sm:text-base tracking-wide backdrop-blur-xl transition-all duration-300 hover:border-white/25 hover:scale-[1.02] active:scale-[0.98]"
+            className="summit-btn-secondary px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base tracking-wide"
           >
             What We Do
           </a>
 
-          {/* Tertiary CTA: Quick initiative link */}
           <Link
             href="/Events"
-            className="inline-flex items-center gap-2 px-6 py-4 rounded-xl text-zinc-400 hover:text-white font-medium font-jakarta text-sm sm:text-base transition-colors group"
+            className="inline-flex items-center gap-2 px-4 py-3 text-[#F4F8FB] hover:text-[#F4BD43] font-medium font-space text-sm sm:text-base transition-colors group drop-shadow-[0_2px_10px_rgba(7,20,38,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6DD6E8]"
           >
             <span>Flagship Events</span>
-            <svg 
-              className="w-4 h-4 transform group-hover:translate-x-1 transition-transform text-blue-400" 
-              fill="none" 
-              viewBox="0 0 24 24" 
+            <svg
+              className="w-4 h-4 transform group-hover:translate-x-1 transition-transform text-[#F4BD43]"
+              fill="none"
+              viewBox="0 0 24 24"
               stroke="currentColor"
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Agency-Grade Key Metrics Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 sm:mt-14 w-full max-w-4xl"
-        >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-2 rounded-2xl bg-[#080A12]/40 backdrop-blur-xl border border-white/[0.06] shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-            <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-colors group">
-              <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-jakarta text-[#F5F5F7] tracking-tight group-hover:text-blue-400 transition-colors">
-                17+
-              </span>
-              <span className="text-xs sm:text-sm text-zinc-400 font-inter font-medium mt-1">
-                Years of Legacy
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-colors group">
-              <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-jakarta text-blue-400 tracking-tight group-hover:text-blue-300 transition-colors">
-                100k+
-              </span>
-              <span className="text-xs sm:text-sm text-zinc-400 font-inter font-medium mt-1">
-                Students Impacted
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-colors group">
-              <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-jakarta text-[#F5F5F7] tracking-tight group-hover:text-indigo-400 transition-colors">
-                50+
-              </span>
-              <span className="text-xs sm:text-sm text-zinc-400 font-inter font-medium mt-1">
-                Startups Incubated
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-colors group">
-              <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-jakarta text-indigo-400 tracking-tight group-hover:text-indigo-300 transition-colors">
-                ₹15Cr+
-              </span>
-              <span className="text-xs sm:text-sm text-zinc-400 font-inter font-medium mt-1">
-                Ecosystem Valuation
-              </span>
-            </div>
+      {/* Key Metrics Strip + Scroll Indicator */}
+      <div className="max-w-5xl mx-auto w-full z-20 flex flex-col items-center gap-5">
+        <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 p-2 rounded-2xl bg-[#071426]/80 border border-[#BFE8F2]/16 shadow-[0_14px_40px_rgba(4,11,22,0.65)]">
+          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-[#102D4A]/50 border border-[#BFE8F2]/10">
+            <span className="text-2xl sm:text-3xl font-bold font-space text-[#F4F8FB] tracking-tight">
+              17+
+            </span>
+            <span className="text-xs sm:text-sm text-[#C8D5E0] font-inter font-medium mt-1">
+              Years of Legacy
+            </span>
           </div>
-        </motion.div>
 
-        {/* Clean Scroll Indicator positioned beneath metrics */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-10 sm:mt-12 flex flex-col items-center gap-2 pointer-events-none"
-        >
-          <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center p-1 bg-white/[0.02]">
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-              className="w-1 h-2 rounded-full bg-blue-400"
-            />
+          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-[#102D4A]/50 border border-[#BFE8F2]/10">
+            <span className="text-2xl sm:text-3xl font-bold font-space text-[#6DD6E8] tracking-tight">
+              100k+
+            </span>
+            <span className="text-xs sm:text-sm text-[#C8D5E0] font-inter font-medium mt-1">
+              Students Impacted
+            </span>
           </div>
-          <span className="text-[10px] tracking-widest uppercase font-semibold text-zinc-500 font-jakarta">
-            Scroll To Explore
+
+          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-[#102D4A]/50 border border-[#BFE8F2]/10">
+            <span className="text-2xl sm:text-3xl font-bold font-space text-[#F4F8FB] tracking-tight">
+              50+
+            </span>
+            <span className="text-xs sm:text-sm text-[#C8D5E0] font-inter font-medium mt-1">
+              Startups Incubated
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-[#102D4A]/50 border border-[#BFE8F2]/10">
+            <span className="text-2xl sm:text-3xl font-bold font-space text-[#F4BD43] tracking-tight">
+              ₹15Cr+
+            </span>
+            <span className="text-xs sm:text-sm text-[#C8D5E0] font-inter font-medium mt-1">
+              Ecosystem Valuation
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-1.5 pointer-events-none">
+          <span className="text-[10px] tracking-[0.22em] uppercase font-semibold text-[#BFE8F2]/80 font-space">
+            Scroll To Enter The Vortex
           </span>
-        </motion.div>
+          <svg className="w-4 h-4 text-[#F4BD43]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
       </div>
     </section>
   );

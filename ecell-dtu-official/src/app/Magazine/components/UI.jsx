@@ -33,13 +33,12 @@ export const UI = () => {
 
   useEffect(() => {
     const audio = new Audio("/audios/page-flip-01a.mp3");
-    audio.play();
+    audio.play().catch(() => {});
   }, [page]);
 
-  // Common drag start function for mouse and touch
   const handleDragStart = (e) => {
     setIsDragging(true);
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX; // Use clientX for touch and mouse
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     setStartX(clientX - e.currentTarget.offsetLeft);
     setScrollLeft(e.currentTarget.scrollLeft);
   };
@@ -50,55 +49,59 @@ export const UI = () => {
 
   const handleDragMove = (e) => {
     if (!isDragging) return;
-
     e.preventDefault();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX; // Use clientX for touch and mouse
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const x = clientX - e.currentTarget.offsetLeft;
-    const walk = (x - startX) * 2; // Adjust scroll speed here
+    const walk = (x - startX) * 2;
     e.currentTarget.scrollLeft = scrollLeft - walk;
   };
 
   return (
-    <>
-      <main className="pointer-events-none select-none z-10 fixed inset-0 flex justify-between flex-col">
-        <div className="pointer-events-auto mt-10 ml-10">
-          {/* <img className="w-20" src="/images/wawasensei-white.png" /> */}
-        </div>
+    <main className="pointer-events-none select-none z-10 fixed inset-0 flex justify-between flex-col">
+      <div className="pointer-events-auto mt-10 ml-10" />
 
-        <div className="w-full overflow-hidden pointer-events-auto flex justify-center flex-col">
-          <div
-            className="flex items-center gap-4 p-10 overflow-hidden mt-6"
-            onMouseDown={handleDragStart}
-            onMouseLeave={handleDragEnd}
-            onMouseUp={handleDragEnd}
-            onMouseMove={handleDragMove}
-            onTouchStart={handleDragStart} // Touch start event
-            onTouchEnd={handleDragEnd} // Touch end event
-            onTouchMove={handleDragMove} // Touch move event
-          >
-            {[...pages].map((_, index) => (
-              <button
-                key={index}
-                className={`border-transparent hover:border-white transition-all duration-300 px-4 py-3 rounded-full text-lg uppercase shrink-0 border ${
-                  index === page ? "bg-white/90 text-black" : "bg-black/30 text-white"
-                }`}
-                onClick={() => setPage(index)}
-              >
-                {index === 0 ? "Cover" : `Page ${index}`}
-              </button>
-            ))}
+      <div className="w-full overflow-hidden pointer-events-auto flex justify-center flex-col">
+        <div
+          className="flex items-center gap-3 p-6 sm:p-10 overflow-x-auto scrollbar-hide mt-6"
+          onMouseDown={handleDragStart}
+          onMouseLeave={handleDragEnd}
+          onMouseUp={handleDragEnd}
+          onMouseMove={handleDragMove}
+          onTouchStart={handleDragStart}
+          onTouchEnd={handleDragEnd}
+          onTouchMove={handleDragMove}
+        >
+          {[...pages].map((_, index) => (
             <button
-              className={`border-transparent hover:border-white transition-all duration-300 px-4 py-3 rounded-full text-lg uppercase shrink-0 border ${
-                page === pages.length ? "bg-white/90 text-black" : "bg-black/30 text-white"
+              key={index}
+              className={`transition-all duration-300 px-4 py-2.5 rounded-full text-sm font-space font-semibold uppercase shrink-0 border ${
+                index === page
+                  ? "bg-[#F4BD43] text-[#080B10] border-[#F4BD43] shadow-[0_6px_20px_rgba(244,189,67,0.35)]"
+                  : "bg-[#0B1D35]/75 text-[#F4F8FB] border-[#BFE8F2]/20 hover:border-[#6DD6E8]"
               }`}
-              onClick={() => setPage(pages.length)}
+              onClick={() => setPage(index)}
             >
-              Back Cover
+              {index === 0 ? "Cover" : `Page ${index}`}
             </button>
-          </div>
-          <a href="/ECELL_WEB_MAG.pdf" className="text-white block text-center underline -mt-4 mb-6 text-xl">Complete View</a>
+          ))}
+          <button
+            className={`transition-all duration-300 px-4 py-2.5 rounded-full text-sm font-space font-semibold uppercase shrink-0 border ${
+              page === pages.length
+                ? "bg-[#F4BD43] text-[#080B10] border-[#F4BD43] shadow-[0_6px_20px_rgba(244,189,67,0.35)]"
+                : "bg-[#0B1D35]/75 text-[#F4F8FB] border-[#BFE8F2]/20 hover:border-[#6DD6E8]"
+            }`}
+            onClick={() => setPage(pages.length)}
+          >
+            Back Cover
+          </button>
         </div>
-      </main>
-    </>
+        <a
+          href="/ECELL_WEB_MAG.pdf"
+          className="text-[#BFE8F2] hover:text-[#F4BD43] font-space font-semibold block text-center underline underline-offset-4 -mt-2 mb-6 text-base transition-colors"
+        >
+          Complete View
+        </a>
+      </div>
+    </main>
   );
 };

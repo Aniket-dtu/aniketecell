@@ -11,43 +11,43 @@ const Hero = () => (
       variants={staggerContainer}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: false, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       className={`${styles.innerWidth} mx-auto flex flex-col`}
     >
-      <div className="flex justify-center items-center flex-col relative z-10">
-        <motion.h1 variants={textVariant(1.1)} className={styles.heroHeading}>
+      <div className="flex justify-center items-center flex-col relative z-10 text-center">
+        <motion.h1 variants={textVariant(0.3)} className={`${styles.heroHeading} font-space text-[#F4F8FB]`}>
           ELEVATE 24
         </motion.h1>
         <motion.div
-          variants={textVariant(1.2)}
-          className="flex flex-row justify-center items-center font-thin"
+          variants={textVariant(0.45)}
+          className="flex flex-row justify-center items-center font-space font-semibold"
         >
-          <h1 className='text-[9vw] text-white font-thin'>E-CELL </h1>
-          <div className={styles.heroDText} />
-          <h1 className={styles.hero2Heading}>TU</h1>
-          
+          <h2 className="text-[9vw] text-[#F4F8FB]">E-CELL </h2>
+          <div className={`${styles.heroDText} border-[#F4BD43]`} />
+          <h2 className={`${styles.hero2Heading} text-[#6DD6E8]`}>TU</h2>
         </motion.div>
-      
-        <motion.div
-          variants={textVariant(1.4)}
-          className="flex flex-row justify-center items-center font-thin"
-        >
-          <h1 className='text-white text-[3vw] font-normal mb-[4vh]'>The Biggest Entrepreneurship Talk Show of India</h1>
 
+        <motion.div
+          variants={textVariant(0.6)}
+          className="flex flex-row justify-center items-center"
+        >
+          <p className="text-[#BFE8F2] text-base sm:text-xl md:text-2xl font-inter mb-8 mt-2">
+            The Biggest Entrepreneurship Talk Show of India
+          </p>
         </motion.div>
       </div>
 
       <motion.div
-        variants={slideIn('right', 'tween', 0.2, 1)}
-        className="relative w-full md:-mt-[20px] -mt-[12px]"
+        variants={slideIn('right', 'tween', 0.2, 0.9)}
+        className="relative w-full mt-2"
       >
-        <div className="absolute w-full h-[300px] hero-gradient rounded-tl-[140px] z-[0] -top-[30px]" />
+        <div className="absolute w-full h-[300px] bg-gradient-to-r from-[#153B67]/60 via-[#6DD6E8]/25 to-[#F4BD43]/25 rounded-tl-[120px] z-[0] -top-[20px] blur-xl" />
 
         <Image
           src="/images/g10.JPG"
           alt="hero_cover"
-          className="w-full sm:h-[500px] h-[350px] object-cover rounded-tl-[140px] z-10 relative"
-          width={600}
+          className="w-full sm:h-[480px] h-[320px] object-cover rounded-tl-[120px] rounded-br-3xl border border-[#BFE8F2]/20 z-10 relative shadow-[0_24px_60px_rgba(4,11,22,0.8)]"
+          width={1200}
           height={600}
         />
 
@@ -56,9 +56,9 @@ const Hero = () => (
             <Image
               src="/images/g37.JPG"
               alt="stamp"
-              className="sm:w-[155px] w-[100px] rounded-full object-cover sm:h-[155px] h-[100px]"
-              width={600}
-              height={600}
+              className="sm:w-[140px] w-[96px] rounded-full object-cover sm:h-[140px] h-[96px] border-2 border-[#F4BD43]/70 shadow-xl"
+              width={200}
+              height={200}
             />
           </div>
         </a>

@@ -111,10 +111,10 @@ const Footer = () => {
             <div className="text-sm font-inter text-[#C8D5E0] space-y-1.5 leading-relaxed">
               <div>
                 <a
-                  href="mailto:info@ecelldtu.in"
+                  href="mailto:info@ecelldtu.com"
                   className="text-[#6DD6E8] hover:text-[#F4BD43] font-medium transition-colors"
                 >
-                  info@ecelldtu.in
+                  info@ecelldtu.com
                 </a>
               </div>
               <div className="text-[#C8D5E0]/75">

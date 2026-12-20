@@ -64,7 +64,7 @@ const ForgotPasswordForm = () => {
                   E-Cell DTU
                 </h2>
                 <p className="mt-2 text-sm text-[#DCE5EC]/80 font-inter">
-                  info@ecelldtu.in • Delhi Technological University
+                  info@ecelldtu.com • Delhi Technological University
                 </p>
               </div>
             </div>
@@ -115,7 +115,7 @@ const ForgotPasswordForm = () => {
                   />
                 </div>
                 {/* Ensure recipient is included for EmailJS template */}
-                <input type="hidden" name="to_email" value="info@ecelldtu.in" />
+                <input type="hidden" name="to_email" value="info@ecelldtu.com" />
                 <div className="pt-2">
                   <button
                     type="submit"

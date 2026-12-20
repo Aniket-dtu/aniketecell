@@ -115,7 +115,7 @@ const ForgotPasswordForm = () => {
                   />
                 </div>
                 {/* Ensure recipient is included for EmailJS template */}
-                <input type="hidden" name="to_email" value="info@ecelldtu.in" />
+                <input type="hidden" name="to_email" value="info@ecelldtu.com" />
                 <div className="pt-2">
                   <button
                     type="submit"

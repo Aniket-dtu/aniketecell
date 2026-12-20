@@ -219,8 +219,8 @@ const BookingForm = () => {
               </li>
               <li>
                 <strong className="text-[#F4F8FB]">Contact Information:</strong> For queries, email us at{" "}
-                <a href="mailto:ecelldtu@gmail.com" className="underline text-[#6DD6E8] hover:text-[#F4BD43]">
-                  ecelldtu@gmail.com
+                <a href="mailto:info@ecelldtu.com" className="underline text-[#6DD6E8] hover:text-[#F4BD43]">
+                  info@ecelldtu.com
                 </a>.
               </li>
             </ol>
